@@ -18,8 +18,8 @@ Pod::Spec.new do |s|
 
   s.platform = :ios, '11.0'
   s.source = {
-    :git => "https://github.com/AssistoLab/DropDown.git",
-    :tag => "v#{s.version.to_s}"
+    :git => "https://bitbucket.org/beautyfu/ios-dropdown.git",
+    :tag => s.version.to_s
   }
 
   s.source_files = "DropDown/src", "DropDown/src/**/*.{h,m}", "DropDown/helpers", "DropDown/helpers/**/*.{h,m}"
