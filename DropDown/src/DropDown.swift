@@ -171,6 +171,15 @@ public final class DropDown: UIView {
 		}
 	}
 
+    /**
+    dropDownHeight
+    dropDownHeight define a height it will use that height else
+    it will use the internally calculated height.
+    */
+    public var dropDownHeight: CGFloat = 0.0 {
+        didSet { setNeedsUpdateConstraints() }
+    }
+
 	//MARK: Constraints
 	fileprivate var heightConstraint: NSLayoutConstraint!
 	fileprivate var widthConstraint: NSLayoutConstraint!
@@ -510,10 +519,21 @@ public final class DropDown: UIView {
 
 }
 
+// MARK: - CUSTOM CELL SETUP
+public extension DropDown {
+    func setupCustomClass(with cell: DropDownCell) {
+        tableView.register(
+            type(of: cell.self),
+            forCellReuseIdentifier: DPDConstant.ReusableIdentifier.DropDownCell
+        )
+        templateCell = cell
+        reloadAllComponents()
+    }
+}
+
 //MARK: - Setup
 
 private extension DropDown {
-
 	func setup() {
 		tableView.register(cellNib, forCellReuseIdentifier: DPDConstant.ReusableIdentifier.DropDownCell)
 
@@ -578,7 +598,13 @@ extension DropDown {
 		xConstraint.constant = layout.x
 		yConstraint.constant = layout.y
 		widthConstraint.constant = layout.width
-		heightConstraint.constant = layout.visibleHeight
+
+        // Change height of dropdown
+        if dropDownHeight > 0 && dropDownHeight <= layout.visibleHeight {
+            heightConstraint.constant = dropDownHeight
+        } else {
+            heightConstraint.constant = layout.visibleHeight
+        }
 
 		tableView.isScrollEnabled = layout.offscreenHeight > 0
 
@@ -1072,20 +1098,23 @@ extension DropDown: UITableViewDataSource, UITableViewDelegate {
 		if index >= 0 && index < localizationKeysDataSource.count {
 			cell.accessibilityIdentifier = localizationKeysDataSource[index]
 		}
-		
-		cell.optionLabel.textColor = textColor
-		cell.optionLabel.font = textFont
+
+        let activeLabel = cell.customOptionLabel != nil ? cell.customOptionLabel : cell.optionLabel
+
+        activeLabel?.textColor = textColor
+        activeLabel?.font = textFont
+
 		cell.selectedBackgroundColor = selectionBackgroundColor
         cell.highlightTextColor = selectedTextColor
         cell.normalTextColor = textColor
-		
-		if let cellConfiguration = cellConfiguration {
-			cell.optionLabel.text = cellConfiguration(index, dataSource[index])
-		} else {
-			cell.optionLabel.text = dataSource[index]
-		}
-		
-		customCellConfiguration?(index, dataSource[index], cell)
+
+        if let cellConfiguration = cellConfiguration {
+            activeLabel?.text = cellConfiguration(index, dataSource[index])
+        } else {
+            activeLabel?.text = dataSource[index]
+        }
+
+        customCellConfiguration?(index, dataSource[index], cell)
 	}
 
 	public func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
