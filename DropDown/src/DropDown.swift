@@ -606,7 +606,7 @@ extension DropDown {
             heightConstraint.constant = layout.visibleHeight
         }
 
-		tableView.isScrollEnabled = layout.offscreenHeight > 0
+		tableView.isScrollEnabled = (layout.offscreenHeight > 0) || (dropDownHeight <= layout.visibleHeight)
 
 		DispatchQueue.main.async { [weak self] in
 			self?.tableView.flashScrollIndicators()
