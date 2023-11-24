@@ -154,6 +154,10 @@ public final class DropDown: UIView {
 		didSet { setNeedsUpdateConstraints() }
 	}
 
+	public var tableFrame: CGRect {
+		tableViewContainer.frame
+	}
+
 	/**
 	arrowIndication.x
 
