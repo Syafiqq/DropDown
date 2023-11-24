@@ -1065,7 +1065,7 @@ extension DropDown {
 
 	/// Returns the height needed to display all cells.
 	fileprivate var tableHeight: CGFloat {
-		return tableView.rowHeight * CGFloat(dataSource.count)
+		return tableView.rowHeight * CGFloat(dataSource.count) + tableView.contentInset.top + tableView.contentInset.bottom
 	}
 
     //MARK: Objective-C methods for converting the Swift type Index
