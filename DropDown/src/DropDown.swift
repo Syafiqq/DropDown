@@ -196,6 +196,11 @@ public final class DropDown: UIView {
 		didSet { reloadAllComponents() }
 	}
 
+	@objc public dynamic var tableContentInset: UIEdgeInsets = .zero {
+		willSet { tableView.contentInset = newValue }
+		didSet { reloadAllComponents() }
+	}
+
 	@objc fileprivate dynamic var tableViewBackgroundColor = DPDConstant.UI.BackgroundColor {
 		willSet {
             tableView.backgroundColor = newValue
