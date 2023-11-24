@@ -154,6 +154,10 @@ public final class DropDown: UIView {
 		didSet { setNeedsUpdateConstraints() }
 	}
 
+	public var tableFrame: CGRect {
+		tableViewContainer.frame
+	}
+
 	/**
 	arrowIndication.x
 
@@ -189,6 +193,11 @@ public final class DropDown: UIView {
 	//MARK: Appearance
 	@objc public dynamic var cellHeight = DPDConstant.UI.RowHeight {
 		willSet { tableView.rowHeight = newValue }
+		didSet { reloadAllComponents() }
+	}
+
+	@objc public dynamic var tableContentInset: UIEdgeInsets = .zero {
+		willSet { tableView.contentInset = newValue }
 		didSet { reloadAllComponents() }
 	}
 
@@ -1056,7 +1065,7 @@ extension DropDown {
 
 	/// Returns the height needed to display all cells.
 	fileprivate var tableHeight: CGFloat {
-		return tableView.rowHeight * CGFloat(dataSource.count)
+		return tableView.rowHeight * CGFloat(dataSource.count) + tableView.contentInset.top + tableView.contentInset.bottom
 	}
 
     //MARK: Objective-C methods for converting the Swift type Index
