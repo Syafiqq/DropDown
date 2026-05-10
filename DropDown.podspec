@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
 
   s.name = "DropDown"
-  s.version = "2.3.14-beta.3"
+  s.version = "2.3.13"
   s.summary = "A Material Design drop down"
 
   s.description = <<-DESC
@@ -16,10 +16,10 @@ Pod::Spec.new do |s|
   s.author = { "kevin-hirsch" => "kevin.hirsch.be@gmail.com" }
   s.social_media_url = "http://twitter.com/kevinh6113"
 
-  s.platform = :ios, '11.0'
+  s.platform = :ios, '8.0'
   s.source = {
-    :git => "https://bitbucket.org/beautyfu/ios-dropdown.git",
-    :tag => s.version.to_s
+    :git => "https://github.com/AssistoLab/DropDown.git",
+    :tag => "v#{s.version.to_s}"
   }
 
   s.source_files = "DropDown/src", "DropDown/src/**/*.{h,m}", "DropDown/helpers", "DropDown/helpers/**/*.{h,m}"
